@@ -1,0 +1,1246 @@
+{
+  "server_version": "18.4",
+  "tables": [
+    "batch",
+    "client",
+    "delivery",
+    "delivery_item",
+    "discrepancy",
+    "placement",
+    "product",
+    "storage_cell"
+  ],
+  "views": [
+    "discrepancy_state",
+    "storage_cell_state"
+  ],
+  "columns": [
+    {
+      "table_name": "batch",
+      "column_name": "batch_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "batch",
+      "column_name": "delivery_item_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "batch",
+      "column_name": "batch_number",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "batch",
+      "column_name": "expiration_date",
+      "data_type": "date",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "batch",
+      "column_name": "quantity",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "batch",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "client",
+      "column_name": "client_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "client",
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "client",
+      "column_name": "contact_info",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "client",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "delivery",
+      "column_name": "delivery_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery",
+      "column_name": "client_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery",
+      "column_name": "expected_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery",
+      "column_name": "actual_date",
+      "data_type": "date",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "delivery_item",
+      "column_name": "delivery_item_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery_item",
+      "column_name": "delivery_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery_item",
+      "column_name": "product_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery_item",
+      "column_name": "expected_quantity",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery_item",
+      "column_name": "actual_quantity",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "delivery_item",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "discrepancy",
+      "column_name": "discrepancy_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy",
+      "column_name": "delivery_item_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy",
+      "column_name": "discrepancy_type",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy",
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "discrepancy_state",
+      "column_name": "discrepancy_id",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy_state",
+      "column_name": "delivery_item_id",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy_state",
+      "column_name": "discrepancy_type",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy_state",
+      "column_name": "description",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy_state",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "discrepancy_state",
+      "column_name": "quantity_difference",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "placement",
+      "column_name": "placement_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "placement",
+      "column_name": "batch_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "placement",
+      "column_name": "cell_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "placement",
+      "column_name": "quantity",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "placement",
+      "column_name": "placement_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "placement",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "product",
+      "column_name": "product_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "product",
+      "column_name": "name",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "product",
+      "column_name": "sku",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "product",
+      "column_name": "storage_conditions",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "product",
+      "column_name": "allowed_zone",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "product",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "storage_cell",
+      "column_name": "cell_id",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell",
+      "column_name": "zone",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell",
+      "column_name": "capacity",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell",
+      "column_name": "storage_conditions",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "is_identity": "YES"
+    },
+    {
+      "table_name": "storage_cell_state",
+      "column_name": "cell_id",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell_state",
+      "column_name": "zone",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell_state",
+      "column_name": "capacity",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell_state",
+      "column_name": "storage_conditions",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell_state",
+      "column_name": "status",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell_state",
+      "column_name": "sort_order",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    },
+    {
+      "table_name": "storage_cell_state",
+      "column_name": "available_capacity",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "is_identity": "NO"
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "batch",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((batch_id IS NULL) OR (btrim(batch_id) <> ''::text)))"
+    },
+    {
+      "table_name": "batch",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL batch_id"
+    },
+    {
+      "table_name": "batch",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((batch_number IS NULL) OR (btrim(batch_number) <> ''::text)))"
+    },
+    {
+      "table_name": "batch",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL batch_number"
+    },
+    {
+      "table_name": "batch",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((delivery_item_id IS NULL) OR (btrim(delivery_item_id) <> ''::text)))"
+    },
+    {
+      "table_name": "batch",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (delivery_item_id) REFERENCES delivery_item(delivery_item_id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "batch",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL delivery_item_id"
+    },
+    {
+      "table_name": "batch",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((expiration_date >= '0001-01-01'::date) AND (expiration_date <= '9999-12-31'::date)))"
+    },
+    {
+      "table_name": "batch",
+      "contype": "t",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "batch",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (batch_id)"
+    },
+    {
+      "table_name": "batch",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((quantity > (0)::numeric) AND (quantity < 'Infinity'::numeric) AND (scale(quantity) = 0)))"
+    },
+    {
+      "table_name": "batch",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL quantity"
+    },
+    {
+      "table_name": "batch",
+      "contype": "u",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "UNIQUE (sort_order) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "batch",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sort_order"
+    },
+    {
+      "table_name": "client",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((client_id IS NULL) OR (btrim(client_id) <> ''::text)))"
+    },
+    {
+      "table_name": "client",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL client_id"
+    },
+    {
+      "table_name": "client",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((contact_info IS NULL) OR (btrim(contact_info) <> ''::text)))"
+    },
+    {
+      "table_name": "client",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL contact_info"
+    },
+    {
+      "table_name": "client",
+      "contype": "t",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "client",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((name IS NULL) OR (btrim(name) <> ''::text)))"
+    },
+    {
+      "table_name": "client",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL name"
+    },
+    {
+      "table_name": "client",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (client_id)"
+    },
+    {
+      "table_name": "client",
+      "contype": "u",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "UNIQUE (sort_order) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "client",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sort_order"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((actual_date >= '0001-01-01'::date) AND (actual_date <= '9999-12-31'::date)))"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((status = 'ожидается'::text) = (actual_date IS NULL)))"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((client_id IS NULL) OR (btrim(client_id) <> ''::text)))"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (client_id) REFERENCES client(client_id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL client_id"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((delivery_id IS NULL) OR (btrim(delivery_id) <> ''::text)))"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL delivery_id"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((expected_date >= '0001-01-01'::date) AND (expected_date <= '9999-12-31'::date)))"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL expected_date"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "t",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (delivery_id)"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "u",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "UNIQUE (sort_order) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sort_order"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((status = ANY (ARRAY['ожидается'::text, 'поступила'::text, 'проверена'::text, 'требует согласования'::text, 'принята'::text, 'размещена'::text])))"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((status IS NULL) OR (btrim(status) <> ''::text)))"
+    },
+    {
+      "table_name": "delivery",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((actual_quantity >= (0)::numeric) AND (actual_quantity < 'Infinity'::numeric) AND (scale(actual_quantity) = 0)))"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((delivery_id IS NULL) OR (btrim(delivery_id) <> ''::text)))"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (delivery_id) REFERENCES delivery(delivery_id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL delivery_id"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "u",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (delivery_id, product_id)"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((delivery_item_id IS NULL) OR (btrim(delivery_item_id) <> ''::text)))"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL delivery_item_id"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((expected_quantity >= (0)::numeric) AND (expected_quantity < 'Infinity'::numeric) AND (scale(expected_quantity) = 0)))"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL expected_quantity"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "t",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (delivery_item_id)"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((product_id IS NULL) OR (btrim(product_id) <> ''::text)))"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (product_id) REFERENCES product(product_id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL product_id"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "u",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "UNIQUE (sort_order) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "delivery_item",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sort_order"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((discrepancy_type <> 'качество'::text) OR (btrim(description) <> ''::text)))"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((delivery_item_id IS NULL) OR (btrim(delivery_item_id) <> ''::text)))"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (delivery_item_id) REFERENCES delivery_item(delivery_item_id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL delivery_item_id"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL description"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((discrepancy_id IS NULL) OR (btrim(discrepancy_id) <> ''::text)))"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL discrepancy_id"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((discrepancy_type = ANY (ARRAY['недостача'::text, 'излишек'::text, 'неожиданный товар'::text, 'качество'::text])))"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((discrepancy_type IS NULL) OR (btrim(discrepancy_type) <> ''::text)))"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL discrepancy_type"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "t",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (discrepancy_id)"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "u",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "UNIQUE (sort_order) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "discrepancy",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sort_order"
+    },
+    {
+      "table_name": "placement",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((batch_id IS NULL) OR (btrim(batch_id) <> ''::text)))"
+    },
+    {
+      "table_name": "placement",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (batch_id) REFERENCES batch(batch_id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "placement",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL batch_id"
+    },
+    {
+      "table_name": "placement",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((cell_id IS NULL) OR (btrim(cell_id) <> ''::text)))"
+    },
+    {
+      "table_name": "placement",
+      "contype": "f",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "FOREIGN KEY (cell_id) REFERENCES storage_cell(cell_id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "placement",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL cell_id"
+    },
+    {
+      "table_name": "placement",
+      "contype": "t",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "placement",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (placement_id)"
+    },
+    {
+      "table_name": "placement",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((placement_date >= '0001-01-01'::date) AND (placement_date <= '9999-12-31'::date)))"
+    },
+    {
+      "table_name": "placement",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL placement_date"
+    },
+    {
+      "table_name": "placement",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((placement_id IS NULL) OR (btrim(placement_id) <> ''::text)))"
+    },
+    {
+      "table_name": "placement",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL placement_id"
+    },
+    {
+      "table_name": "placement",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((quantity > (0)::numeric) AND (quantity < 'Infinity'::numeric) AND (scale(quantity) = 0)))"
+    },
+    {
+      "table_name": "placement",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL quantity"
+    },
+    {
+      "table_name": "placement",
+      "contype": "u",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "UNIQUE (sort_order) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "placement",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sort_order"
+    },
+    {
+      "table_name": "product",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((allowed_zone IS NULL) OR (btrim(allowed_zone) <> ''::text)))"
+    },
+    {
+      "table_name": "product",
+      "contype": "t",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "product",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((name IS NULL) OR (btrim(name) <> ''::text)))"
+    },
+    {
+      "table_name": "product",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL name"
+    },
+    {
+      "table_name": "product",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (product_id)"
+    },
+    {
+      "table_name": "product",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((product_id IS NULL) OR (btrim(product_id) <> ''::text)))"
+    },
+    {
+      "table_name": "product",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL product_id"
+    },
+    {
+      "table_name": "product",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((sku IS NULL) OR (btrim(sku) <> ''::text)))"
+    },
+    {
+      "table_name": "product",
+      "contype": "u",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "UNIQUE (sku)"
+    },
+    {
+      "table_name": "product",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sku"
+    },
+    {
+      "table_name": "product",
+      "contype": "u",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "UNIQUE (sort_order) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "product",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sort_order"
+    },
+    {
+      "table_name": "product",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((storage_conditions = ANY (ARRAY['сухое'::text, 'охлаждение'::text, 'заморозка'::text])))"
+    },
+    {
+      "table_name": "product",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((storage_conditions IS NULL) OR (btrim(storage_conditions) <> ''::text)))"
+    },
+    {
+      "table_name": "product",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL storage_conditions"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((capacity > (0)::numeric) AND (capacity < 'Infinity'::numeric) AND (scale(capacity) = 0)))"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL capacity"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((cell_id IS NULL) OR (btrim(cell_id) <> ''::text)))"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL cell_id"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "t",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "p",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "PRIMARY KEY (cell_id)"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "u",
+      "condeferrable": true,
+      "condeferred": true,
+      "definition": "UNIQUE (sort_order) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL sort_order"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((status = ANY (ARRAY['доступна'::text, 'заблокирована'::text])))"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((status IS NULL) OR (btrim(status) <> ''::text)))"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK ((storage_conditions = ANY (ARRAY['сухое'::text, 'охлаждение'::text, 'заморозка'::text])))"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((storage_conditions IS NULL) OR (btrim(storage_conditions) <> ''::text)))"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL storage_conditions"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "c",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "CHECK (((zone IS NULL) OR (btrim(zone) <> ''::text)))"
+    },
+    {
+      "table_name": "storage_cell",
+      "contype": "n",
+      "condeferrable": false,
+      "condeferred": false,
+      "definition": "NOT NULL zone"
+    }
+  ]
+}
