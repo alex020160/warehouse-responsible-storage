@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net" type="device" compressed="false">
+  <diagram name="Физическая модель PostgreSQL 18" id="page0">
+    <mxGraphModel grid="1" page="1" pageScale="1" pageWidth="1530" pageHeight="1500" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="&lt;b&gt;Приёмка товара на ответственное хранение&lt;/b&gt;&lt;br&gt;Физическая модель PostgreSQL 18, crow’s foot" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=27;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="25" y="15" width="1450" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="client" value="&lt;b&gt;client&lt;/b&gt;&lt;hr&gt;client_id : text [PK, NN]&lt;br&gt;name : text [NN]&lt;br&gt;contact_info : text [NN]&lt;br&gt;sort_order : bigint [NN, UQ, IDENTITY]" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=18;fillColor=#ffffff;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="30" y="130" width="455" height="173" as="geometry"/>
+        </mxCell>
+        <mxCell id="product" value="&lt;b&gt;product&lt;/b&gt;&lt;hr&gt;product_id : text [PK, NN]&lt;br&gt;name : text [NN]&lt;br&gt;sku : text [NN, UQ]&lt;br&gt;storage_conditions : text [NN]&lt;br&gt;allowed_zone : text [NULL]&lt;br&gt;sort_order : bigint [NN, UQ, IDENTITY]" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=18;fillColor=#ffffff;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="535" y="130" width="455" height="227" as="geometry"/>
+        </mxCell>
+        <mxCell id="delivery" value="&lt;b&gt;delivery&lt;/b&gt;&lt;hr&gt;delivery_id : text [PK, NN]&lt;br&gt;client_id : text [NN, FK]&lt;br&gt;expected_date : date [NN]&lt;br&gt;actual_date : date [NULL]&lt;br&gt;status : text [NN]&lt;br&gt;sort_order : bigint [NN, UQ, IDENTITY]" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=18;fillColor=#ffffff;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="30" y="460" width="455" height="227" as="geometry"/>
+        </mxCell>
+        <mxCell id="delivery_item" value="&lt;b&gt;delivery_item&lt;/b&gt;&lt;hr&gt;delivery_item_id : text [PK, NN]&lt;br&gt;delivery_id : text [NN, FK]&lt;br&gt;product_id : text [NN, FK]&lt;br&gt;expected_quantity : numeric [NN]&lt;br&gt;actual_quantity : numeric [NULL]&lt;br&gt;sort_order : bigint [NN, UQ, IDENTITY]&lt;br&gt;&lt;i&gt;UQ (delivery_id, product_id)&lt;/i&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=18;fillColor=#ffffff;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="535" y="460" width="455" height="254" as="geometry"/>
+        </mxCell>
+        <mxCell id="batch" value="&lt;b&gt;batch&lt;/b&gt;&lt;hr&gt;batch_id : text [PK, NN]&lt;br&gt;delivery_item_id : text [NN, FK]&lt;br&gt;batch_number : text [NN]&lt;br&gt;expiration_date : date [NULL]&lt;br&gt;quantity : numeric [NN]&lt;br&gt;sort_order : bigint [NN, UQ, IDENTITY]" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=18;fillColor=#ffffff;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="460" width="455" height="227" as="geometry"/>
+        </mxCell>
+        <mxCell id="discrepancy" value="&lt;b&gt;discrepancy&lt;/b&gt;&lt;hr&gt;discrepancy_id : text [PK, NN]&lt;br&gt;delivery_item_id : text [NN, FK]&lt;br&gt;discrepancy_type : text [NN]&lt;br&gt;description : text [NN]&lt;br&gt;sort_order : bigint [NN, UQ, IDENTITY]&lt;br&gt;&lt;i&gt;UQ (delivery_item_id)&lt;br&gt;WHERE discrepancy_type ≠ качество&lt;/i&gt;" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=18;fillColor=#ffffff;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="535" y="850" width="455" height="227" as="geometry"/>
+        </mxCell>
+        <mxCell id="storage_cell" value="&lt;b&gt;storage_cell&lt;/b&gt;&lt;hr&gt;cell_id : text [PK, NN]&lt;br&gt;zone : text [NN]&lt;br&gt;capacity : numeric [NN]&lt;br&gt;storage_conditions : text [NN]&lt;br&gt;status : text [NN]&lt;br&gt;sort_order : bigint [NN, UQ, IDENTITY]" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=18;fillColor=#ffffff;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="30" y="850" width="455" height="227" as="geometry"/>
+        </mxCell>
+        <mxCell id="placement" value="&lt;b&gt;placement&lt;/b&gt;&lt;hr&gt;placement_id : text [PK, NN]&lt;br&gt;batch_id : text [NN, FK]&lt;br&gt;cell_id : text [NN, FK]&lt;br&gt;quantity : numeric [NN]&lt;br&gt;placement_date : date [NN]&lt;br&gt;sort_order : bigint [NN, UQ, IDENTITY]" style="rounded=0;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontFamily=Arial;fontSize=18;fillColor=#ffffff;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="850" width="455" height="227" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontFamily=Arial;fontSize=17;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="client" target="delivery">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontFamily=Arial;fontSize=17;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="product" target="delivery_item">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontFamily=Arial;fontSize=17;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;" edge="1" parent="1" source="delivery" target="delivery_item">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontFamily=Arial;fontSize=17;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="delivery_item" target="batch">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontFamily=Arial;fontSize=17;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="delivery_item" target="discrepancy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontFamily=Arial;fontSize=17;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;" edge="1" parent="1" source="batch" target="placement">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rel6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#222222;strokeWidth=1.5;labelBackgroundColor=#ffffff;fontFamily=Arial;fontSize=17;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="storage_cell" target="placement">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="257" y="1200"/>
+              <mxPoint x="1267" y="1200"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="views" value="&lt;b&gt;Вычисляемые представления&lt;/b&gt;&lt;br&gt;&lt;b&gt;storage_cell_state&lt;/b&gt;: столбцы storage_cell и available_capacity = capacity − SUM(placement.quantity).&lt;br&gt;&lt;b&gt;discrepancy_state&lt;/b&gt;: столбцы discrepancy и quantity_difference = actual_quantity − expected_quantity; для качества 0." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=19;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1240" width="1470" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="constraints" value="&lt;b&gt;Ограничения&lt;/b&gt;&lt;br&gt;Количество: numeric, конечное целое; quantity и capacity положительны, expected/actual_quantity неотрицательны.&lt;br&gt;Даты: 0001–9999; FK: ON DELETE RESTRICT. NN — NOT NULL. Списки перечислений и CHECK — в schema.sql.&lt;br&gt;Отложенные триггеры проверяют суммы партий, вместимость, режим, зону, даты, полноту расхождений и статусы.&lt;br&gt;sort_order хранит порядок списка КТ3; уникальность отложена до COMMIT. Все связи имеют FK на стороне N." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontFamily=Arial;fontSize=18;fontColor=#000000;fillColor=none;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1360" width="1470" height="120" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
