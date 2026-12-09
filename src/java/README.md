@@ -1,37 +1,193 @@
-# Приёмка товара на ответственное хранение — Java
+# Приёмка товара на ответственное хранение — КТ4
 
-ООП-реализация тех же операций и JSON-модели, что в процедурной версии `../`.
-Рабочий каталог всех команд ниже: `src/java` (из корня репозитория: `cd src/java`).
+Консольная ООП-программа КТ3 подключена к PostgreSQL. По умолчанию операции
+читают БД и сохраняют изменения в ней. JSON оставлен как исходный набор и
+режим регрессионной проверки. Количество и вместимость — одинаковые условные
+единицы; одна единица товара занимает одну единицу ячейки.
 
-## Среда и сборка
+## Среда
 
-JDK 21, инструмент сборки — `javac --release 21`. Реально проверено на Windows:
-Amazon Corretto 21.0.13.1.2, `java 21.0.13.1+2-LTS`, `javac 21.0.13.1`.
-Единственная библиотека — Gson 2.13.2; скрипты загружают её с Maven Central
-в `lib/` и проверяют SHA-256. При первой сборке нужен доступ в интернет.
-JDK в архив не включён. Проверенный дистрибутив: [официальный Corretto 21.0.13.1.2 для Windows x64](https://corretto.aws/downloads/resources/21.0.13.1.2/amazon-corretto-21.0.13.1.2-windows-x64-jdk.zip); распакуйте ZIP и укажите каталог `jdk21.0.13_1` в JAVA_HOME. Установите JDK 21 и задайте его каталог в JAVA_HOME.
+JDK 21 (проверен Corretto 21.0.13.1.2), PostgreSQL 18 (проверен 18.4),
+сборка javac --release 21, PowerShell или sh. Зависимости: Gson 2.13.2 и
+pgJDBC 42.7.15. Скрипты скачивают JAR с Maven Central и сверяют фиксированные
+SHA-256. Первый запуск требует интернета. Внешний сервер БД нужен отдельно.
+Запускайте java из JAVA_HOME; системная Java может иметь другую версию.
 
-PowerShell (подставьте настоящий путь к установленному JDK):
+## Создание БД
+
+Команды выполняются из **корня комплекта/репозитория**. psql, createuser и
+createdb должны быть в PATH (Windows: C:/Program Files/PostgreSQL/18/bin).
+Используйте установленную локальную PostgreSQL, PGHOST=127.0.0.1 и нужный
+PGPORT (обычно 5432). Проверочный кластер разработчика работал на 55439;
+это не обязательный порт проекта.
+
+Из Git Bash / Linux / macOS, при наличии прав администратора БД:
+
+```bash
+createuser -h 127.0.0.1 -p 5432 -U postgres -P warehouse_app
+createdb -h 127.0.0.1 -p 5432 -U postgres -O warehouse_app warehouse_receiving
+psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_receiving -f db/schema.sql
+psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_receiving -f db/seed.sql
+```
+
+Команды createuser/createdb/psql те же в PowerShell. При необходимости
+добавьте -W для запроса пароля. Реальный пароль не записывайте в файлы.
+schema.sql применяется **один раз к пустой БД**, seed.sql — один раз после него.
+Скрипты не удаляют существующие данные. Для повторной демонстрации создайте
+ещё одну пустую БД с новым именем и примените оба файла; не очищайте рабочую БД.
+
+## Сборка и запуск
+
+Рабочий каталог дальнейших команд — **src/java**.
+
+Git Bash на Windows (подставьте путь к своему JDK):
+
+```bash
+export JAVA_HOME='/c/Program Files/Amazon Corretto/jdk21.0.13_1'
+export DB_URL='jdbc:postgresql://127.0.0.1:5432/warehouse_receiving'
+export DB_USER='warehouse_app'
+read -rsp 'Пароль БД: ' DB_PASSWORD; echo
+export DB_PASSWORD
+sh build.sh --test
+"$JAVA_HOME/bin/java" -cp 'build/classes;lib/*' ru.mirea.warehouse.cli.ConsoleApp --db
+unset DB_PASSWORD
+```
+
+PowerShell:
 
 ```powershell
-chcp 65001 | Out-Null
 $env:JAVA_HOME = 'C:\Program Files\Amazon Corretto\jdk21.0.13_1'
-& "$env:JAVA_HOME\bin\java.exe" -version
+$env:DB_URL = 'jdbc:postgresql://127.0.0.1:5432/warehouse_receiving'
+$env:DB_USER = 'warehouse_app'
+$secret = Read-Host 'Пароль БД' -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new('', $secret).Password
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
-& "$env:JAVA_HOME\bin\java.exe" -cp 'build/classes;lib/gson-2.13.2.jar' ru.mirea.warehouse.cli.ConsoleApp
+& "$env:JAVA_HOME\bin\java.exe" -cp 'build/classes;lib/*' ru.mirea.warehouse.cli.ConsoleApp --db
+Remove-Item Env:DB_PASSWORD
 ```
 
-Linux/macOS (эти платформы в текущей среде не запускались):
+Linux/macOS: JAVA_HOME — абсолютный путь к JDK 21; остальные переменные те же,
+сборка sh build.sh --test, в запуске Java используйте **двоеточие**:
 
 ```sh
-export JAVA_HOME=/absolute/path/to/jdk-21
-sh build.sh --test
-"$JAVA_HOME/bin/java" -cp 'build/classes:lib/gson-2.13.2.jar' ru.mirea.warehouse.cli.ConsoleApp
+"$JAVA_HOME/bin/java" -cp 'build/classes:lib/*' ru.mirea.warehouse.cli.ConsoleApp --db
 ```
 
-Запускайте указанную Java из JAVA_HOME: системная Java может быть другой версии.
-Можно передать путь к отдельному JSON последним аргументом ConsoleApp.
-Данные изменяются только после подтверждения сохранения; для демонстрации используйте копию:
+Ключ --db можно опустить. DB_URL не содержит параметры или пароль; логин и
+пароль передаются отдельно. Сетевой адрес и секрет не печатаются при ошибке.
+Пустой DB_PASSWORD допустим только если локальная аутентификация это разрешает.
+
+## Пример на исходных данных
+
+Операции меню: 1 — ожидаемая поставка, 2 — факт и сопоставление, 3 — регистрация
+расхождений и подтверждение приёмки, 4 — подбор, 5 — размещение, 6 — просмотр,
+0 — выход. Ошибочный ввод возвращает меню; EOF отменяет незавершённый ввод.
+
+Для D001 по порядку введите строки (пустая строка обозначена словами):
+
+1. Пункт 2; D001; да (поставка и документы найдены); 2026-12-09; P001:10; да.
+2. Пункт 3; D001; нет (добавить качество); да (согласовано); 10; DEMO-KT4;
+   пустая строка (срок годности); да (сохранить).
+3. Пункт 4; B002. Ожидается S001, свободно 10. Изменений в БД нет.
+4. Пункт 5; B002; да; 2026-12-09; да. Ожидается PL002 количеством 10.
+5. Пункт 0; запустите программу заново, пункт 6: D001 размещена, S001 свободно 0.
+
+Недостача: D002, ожидание P001:10, факт P001:8 даёт разность -2.
+Излишек: D003, факт P001:12 даёт +2. Незаявленный товар: D004, факт
+P001:10,P002:3 даёт «неожиданный товар» P002:+3. Для D005/P004:5 подходящей
+ячейки нет. Качественное расхождение требует описания, разность равна 0.
+
+Из корня проверка таблиц:
+
+```bash
+psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_receiving -f db/queries.sql
+```
+
+## Тесты
+
+Из корня создайте отдельную БД для тестов; имя обязательно заканчивается _test:
+
+```bash
+createdb -h 127.0.0.1 -p 5432 -U postgres -O warehouse_app warehouse_receiving_test
+psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_receiving_test -f db/schema.sql
+```
+
+Из src/java после сборки, Git Bash Windows:
+
+```bash
+export DB_URL='jdbc:postgresql://127.0.0.1:5432/warehouse_receiving_test'
+"$JAVA_HOME/bin/java" -cp 'build/classes;lib/*' ru.mirea.warehouse.DatabaseVerificationMain --reset-test-database
+```
+
+PowerShell: задайте $env:DB_URL с этой БД, затем:
+
+```powershell
+& "$env:JAVA_HOME\bin\java.exe" -cp 'build/classes;lib/*' ru.mirea.warehouse.DatabaseVerificationMain --reset-test-database
+```
+
+Linux/macOS: замените разделитель classpath на двоеточие. DB_USER и DB_PASSWORD
+сохраняются из настройки запуска. **Стенд удаляет данные только указанной _test-БД**:
+перед каждым сценарием восстанавливает исходное состояние, после набора — также.
+Не используйте _test для рабочих данных. Ожидание: DATABASE TESTS: 36/36 passed.
+Подробный результат записывается в build/database-results.json; исходники стенда
+в src/test/java/ru/mirea/warehouse/DatabaseVerificationMain.java.
+Протокол комплекта — ../../tests/test_cases.md; он содержит ожидания, факты,
+отладку, способ восстановления, 36 сценариев и восемь запусков консоли.
+
+build.ps1 -Test / sh build.sh --test повторяет проверки КТ3: 41 эталон, JSON,
+даты и отказ записи. Дополнительный JUnit для этой работы не нужен.
+Процедурная версия и парная сверка остаются в репозитории: docs/compare_versions.py.
+В архив КТ4 Python не включён, поскольку не изменялся.
+
+## Структура и согласованность
+
+- ../../db/: восемь таблиц, ключи, CHECK, индексы, отложенные триггеры, seed и запросы;
+- domain/: восемь сущностей ER, Warehouse и QualityDiscrepancy из КТ3;
+- application/: ReceivingService, DeliveryComparator и StorageSelector без изменений;
+- infrastructure/: WarehouseStorage, JDBC-реализация, DatabaseConfig и режим JSON;
+- cli/ConsoleApp.java: ввод, подтверждение, работа через общий интерфейс хранения;
+- src/test/java/: автономные проверки и интеграционный стенд;
+- data/warehouse.json: исходный набор; verification/: сохранённые результаты КТ3;
+- ../../models/: физическая ER-модель и обновлённая UML.
+
+| Операция BPMN / Python | Java | Таблицы/представления |
+|---|---|---|
+| register_expected_delivery | ReceivingService.registerExpectedDelivery | delivery, delivery_item; client, product |
+| compare_delivery_items | DeliveryComparator.compareDeliveryItems; recordActualReceipt | delivery_item, delivery |
+| register_discrepancies | ReceivingService.registerDiscrepancies; acceptDelivery | discrepancy, discrepancy_state, batch, delivery |
+| select_storage_cell | StorageSelector.selectStorageCell; selectForBatch | storage_cell_state, product, batch, delivery_item |
+| register_placement | ReceivingService.registerPlacement | placement, delivery; storage_cell_state |
+
+Сопоставление сохраняет вложенные циклы: O(n*m+n+m), для непустых списков
+O(n*m). Подбор — один проход O(k), память O(1), best fit; при равенстве первая
+ячейка в сохранённом sort_order. Нет сортировки кандидатов или подмены поиска
+словарём. Оценки относятся к алгоритмам; загрузка всего склада и проверки БД
+имеют собственные затраты, они в O(k) не включаются.
+
+Восемь таблиц сохраняют 3НФ. Batch.product_id не возвращён. available_capacity
+и quantity_difference вычисляются представлениями; в Java/JSON поля прежние.
+sort_order — технический уникальный порядок, SKU уникален. numeric без масштаба
+с отдельным CHECK сохраняет целые BigInteger и отвергает дроби без округления,
+NaN и бесконечность; фактический предел размера numeric задаёт PostgreSQL.
+Даты ограничены годами 0001–9999, как в Java. Удаление связанных записей RESTRICT;
+индексы FK поддерживают связи и суммы, индекс сортировки best fit не нужен.
+
+Чтение — согласованный REPEATABLE READ. Изменение: проверка Java, короткая
+транзакция, общая advisory-блокировка, сверка исходного снимка, параметризованные
+upsert/delete, повторная загрузка, COMMIT. При ошибке ROLLBACK; пользователь
+повторяет операцию на свежих данных. Блокировка не удерживается при вводе.
+Триггеры SQL проверяют межтабличные правила при COMMIT и используют тот же замок.
+Уникальность sort_order отложена; identity синхронизируется после записи.
+
+Решение рассчитано на небольшой учебный склад: загружается весь Warehouse,
+записи сериализуются, глобальные отложенные проверки повторяются по строкам.
+Для промышленного объёма нужны адресные DAO, более узкие блокировки, миграции,
+разделение прав и нагрузочные испытания. Для удалённой БД отдельно настраивается
+защищённое соединение; учебные прогоны выполнены только на loopback.
+
+## Режим КТ3 и резервная копия
+
+JSON: ConsoleApp --json data/warehouse.json (тот же classpath). Для копии из src/java:
 
 ```powershell
 Copy-Item -LiteralPath .\data\warehouse.json -Destination .\data\warehouse.backup.json
@@ -41,103 +197,11 @@ Copy-Item -LiteralPath .\data\warehouse.json -Destination .\data\warehouse.backu
 cp data/warehouse.json data/warehouse.backup.json
 ```
 
-## Структура
-
-- `src/main/java/ru/mirea/warehouse/domain/`: восемь сущностей, QualityDiscrepancy и Warehouse;
-- `application/`: сопоставление, подбор, ReceivingService;
-- `rules/`: StorageRule, ConditionsRule, ZoneRule;
-- `infrastructure/`: проверка целостности и JSON;
-- `cli/ConsoleApp.java`: консольное меню;
-- `src/test/java/.../VerificationMain.java`: небольшой исполняемый стенд;
-- `data/warehouse.json`: исходное состояние КТ2, восемь массивов сущностей;
-- `data/demo_cases.json`: демонстрационные сценарии КТ2;
-- `verification/`: одинаковые входы и фактические результаты двух версий;
-- `build.ps1`, `build.sh`: воспроизводимая сборка и проверка.
-
-## Операции и алгоритмы
-
-| Python | Java |
-|---|---|
-| register_expected_delivery | ReceivingService.registerExpectedDelivery |
-| compare_delivery_items | DeliveryComparator.compareDeliveryItems |
-| register_discrepancies | ReceivingService.registerDiscrepancies |
-| select_storage_cell | StorageSelector.selectStorageCell |
-| register_placement | ReceivingService.registerPlacement |
-
-Дополнительно перенесены recordActualReceipt, acceptDelivery, receiptDiscrepancies,
-проверка целостности, чтение и атомарная запись JSON. Quantity и capacity — одинаковые
-условные единицы; одна единица товара занимает единицу вместимости.
-
-Сопоставление: два вложенных перебора, O(n*m+n+m), для n,m ≥ 1 — O(n*m).
-Пустые списки обрабатываются. Рабочая память O(1), отдельный результат O(n+m).
-Подбор: один проход, O(k), дополнительная память O(1), без сортировки.
-Проверяются статус, режим хранения, allowed_zone и остаток вместимости.
-При равенстве остатков сохраняется первая ячейка. Отсутствие результата — Optional.empty(),
-при JSON-представлении проверок — null. Поиск внутри алгоритмов не заменён Map/Set.
-Оценки считают арифметику количества элементарной операцией; BigInteger сохраняет
-целочисленную семантику Python без переполнения long.
-
-## Пример
-
-Ожидание: `[{"product_id":"P001","expected_quantity":10}]`.
-Факт: `[{"product_id":"P001","actual_quantity":8}]`.
-Результат обеих версий:
-`[{"product_id":"P001","discrepancy_type":"недостача","quantity_difference":-2}]`.
-
-В меню для D001: 2 → D001 → да → 2026-11-22 → P001:10 → да;
-3 → D001 → нет → да → 10 → DEMO-001 → пустой срок годности → да;
-4 → B002: выбрана S001; 5 → B002 → да → 2026-11-22 → да.
-Итог: PL002, available_capacity S001 = 0, статус D001 «размещена».
-Повторное размещение отклоняется. Пункт 6 показывает JSON, 0 завершает работу.
-Исходные демонстрационные данные не расходуются проверками.
-
-## Проверки
-
-`build.ps1 -Test` / `sh build.sh --test` собирает код и запускает базовую проверку.
-Полный сохранённый набор парных проверок Java:
-
-```powershell
-& "$env:JAVA_HOME\bin\java.exe" -cp 'build/classes;lib/gson-2.13.2.jar' ru.mirea.warehouse.VerificationMain verification/parity-input.json build/parity-java.json
-```
+Рабочая PostgreSQL сохраняется отдельно. Из любого каталога при psql/pg_dump в PATH:
 
 ```sh
-"$JAVA_HOME/bin/java" -cp 'build/classes:lib/gson-2.13.2.jar' ru.mirea.warehouse.VerificationMain verification/parity-input.json build/parity-java.json
+pg_dump -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_receiving -Fc -f warehouse_receiving.dump
 ```
 
-Сверка с Python выполняется из корня **репозитория**, где сохранена КТ2:
-`py -3.13 docs/compare_versions.py . "$env:JAVA_HOME/bin/java.exe" work/parity`.
-В ZIP КТ3 Python не повторяется. Сравниваются значения и порядок списков, null,
-даты, типы расхождений и полное состояние; сообщения ошибок не обязаны совпадать дословно.
-Описание фактических запусков находится в `verification/verification.md`.
-
-Проверки исправлений по рецензии: `verification/review-fixes.md`.
-Для проверки защиты сверки от неполного вывода выполните из корня репозитория:
-
-```powershell
-py -3.13 docs/verify_comparison_guard.py . "$env:JAVA_HOME/bin/java.exe"
-```
-
-```sh
-python3 docs/verify_comparison_guard.py . "$JAVA_HOME/bin/java"
-```
-
-Стенд запускает настоящую Java, затем намеренно подменяет её выходной JSON:
-полный массив принимается, укороченный, пустой, расширенный массив и объект
-вместо массива отклоняются. Все временные данные создаются вне исходного JSON.
-
-
-## Целостность и ООП
-
-available_capacity = capacity − сумма Placement.quantity ячейки.
-Для недостачи/излишка quantity_difference = actual_quantity − expected_quantity.
-Для качества разность нулевая, обязательно описание; это отдельное поведение
-QualityDiscrepancy.validateAgainst. StorageRule используется через два поля интерфейсного
-типа; реализации ConditionsRule и ZoneRule проверяют разные ограничения.
-Warehouse содержит List сущностей, Map используется для справочника товаров,
-Set — для уникальности и обработки связанных идентификаторов.
-
-Проверяется исходный JSON до десериализации, затем все ссылки, типы, даты, статусы,
-количества, производные величины, допустимость размещений. Проверки выполняются при
-загрузке, до и после операций изменения, перед сохранением. Консоль изменяет копию,
-публикует её в памяти только после успешной записи временного файла и атомарной замены.
-Ошибочный ввод и EOF не завершают программу с трассировкой исключения.
+Дамп и секреты в репозиторий и комплект не включаются. Пример резервирования
+приведён как инструкция; восстановление pg_restore в этой работе не проверялось.

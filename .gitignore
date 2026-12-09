@@ -12,3 +12,11 @@ out/
 src/java/lib/
 src/java/data/*.backup.json
 src/java/data/warehouse-*.tmp
+
+.env
+.env.*
+!.env.example
+*.dump
+*.log
+.pgpass
+pgpass.conf

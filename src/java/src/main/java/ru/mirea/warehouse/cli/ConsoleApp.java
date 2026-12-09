@@ -20,17 +20,25 @@ public final class ConsoleApp {
         input = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
     }
     public static void main(String[] args) {
-        int code = new ConsoleApp(new JsonWarehouseRepository()).run(Path.of(args.length == 0 ? "data/warehouse.json" : args[0]));
+        JsonWarehouseRepository codec=new JsonWarehouseRepository();
+        ConsoleApp console=new ConsoleApp(codec);
+        int code;
+        try {
+            if (args.length == 0 || args[0].equals("--db")) code=console.run(new JdbcWarehouseRepository(DatabaseConfig.fromEnvironment(),codec));
+            else code=console.run(Path.of(args[0].equals("--json") ? (args.length>1 ? args[1] : "data/warehouse.json") : args[0]));
+        } catch (RuntimeException error) { System.err.println("Настройка запуска: "+error.getMessage()); code=1; }
         if (code != 0) System.exit(code);
     }
-    public int run(Path path) {
+    public int run(Path path) { return run(new JsonWarehouseStorage(path,repository)); }
+    public int run(WarehouseStorage storage) {
         Warehouse data;
-        try { data = repository.load(path); }
+        try { data = storage.load(); }
         catch (IOException | RuntimeException error) {
             output.println("Не удалось загрузить данные: " + error.getMessage()); return 1;
         }
         while (true) {
             try {
+                data = storage.load();
                 output.println("\n1. Зарегистрировать ожидаемую поставку\n2. Сопоставить фактическое поступление с ожидаемой поставкой\n3. Зарегистрировать расхождения\n4. Подобрать место хранения\n5. Зарегистрировать размещение товара\n6. Просмотреть данные\n0. Выход");
                 String choice = ask("Выбор: ");
                 if (choice.equals("0")) return 0;
@@ -51,8 +59,8 @@ public final class ConsoleApp {
                     default -> inputPlacement(candidate, service);
                 };
                 if (result != null) {
-                    if (confirm("Сохранить изменения в JSON?")) {
-                        repository.save(candidate, path); data = candidate;
+                    if (confirm("Сохранить изменения в " + storage.description() + "?")) {
+                        storage.save(data, candidate); data = candidate;
                         output.println("Изменения сохранены."); show(result);
                     } else output.println("Изменения отменены.");
                 }
