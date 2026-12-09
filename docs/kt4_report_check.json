@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-09",
+  "pages": 89,
+  "toc_references_verified": 39,
+  "chapter4_pages": [
+    60,
+    68
+  ],
+  "new_figures_pages": [
+    62,
+    63
+  ],
+  "new_tables_pages": [
+    64,
+    66
+  ],
+  "new_listings_page": 65,
+  "listings_in_bordered_cells": true,
+  "no_new_table_or_listing_crosses_page": true,
+  "preserved_original_parts": 43,
+  "changed_package_parts": [
+    "[Content_Types].xml",
+    "word/document.xml",
+    "word/_rels/document.xml.rels",
+    "word/settings.xml"
+  ],
+  "original_relationships_preserved": true,
+  "source_sha256": "9ccd909425508ace780f87c29dc9217806a954ed065db2f707bf9dd9293d3642",
+  "final_sha256": "dd810e1dbc19a7cf2de41e0554c16d8121231d2002c2a49eae3e73718697a05f",
+  "identical_reference_page_pngs": 57,
+  "review": "All final page contact sheets inspected; new pages, TOC, page49 command and UML storage sheet inspected individually. Existing styles, numbering, headers, media and source report retained."
+}
