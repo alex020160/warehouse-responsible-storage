@@ -1,4 +1,6 @@
 -- PostgreSQL 18. Run on a new, empty database; no DROP or hidden reset.
+-- SQL files are UTF-8, independently of the Windows psql defaults.
+SET client_encoding = 'UTF8';
 BEGIN;
 CREATE TABLE client (
     client_id text PRIMARY KEY,

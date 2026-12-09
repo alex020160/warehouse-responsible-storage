@@ -24,15 +24,22 @@ PGPORT (обычно 5432). Проверочный кластер разрабо
 Из Git Bash / Linux / macOS, при наличии прав администратора БД:
 
 ```bash
+export PGCLIENTENCODING=UTF8
 createuser -h 127.0.0.1 -p 5432 -U postgres -P warehouse_app
-createdb -h 127.0.0.1 -p 5432 -U postgres -O warehouse_app warehouse_receiving
+createdb -h 127.0.0.1 -p 5432 -U postgres -E UTF8 -T template0 -O warehouse_app warehouse_receiving
 psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_receiving -f db/schema.sql
 psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_receiving -f db/seed.sql
 ```
 
+В PowerShell перед psql задайте $env:PGCLIENTENCODING = 'UTF8'.
 Команды createuser/createdb/psql те же в PowerShell. При необходимости
 добавьте -W для запроса пароля. Реальный пароль не записывайте в файлы.
 schema.sql применяется **один раз к пустой БД**, seed.sql — один раз после него.
+Оба файла задают client_encoding=UTF8 до русских SQL-строк. Это необходимо
+для корректных CHECK-ограничений и исходных данных на Windows.
+Если старая схема уже загружена в неверной кодировке, создайте новую базу
+с другим именем и примените исправленные файлы, затем измените DB_URL.
+Просто изменить кодировку подключения к старой базе недостаточно.
 Скрипты не удаляют существующие данные. Для повторной демонстрации создайте
 ещё одну пустую БД с новым именем и примените оба файла; не очищайте рабочую БД.
 
@@ -105,10 +112,11 @@ psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_re
 
 ## Тесты
 
-Из корня создайте отдельную БД для тестов; имя обязательно заканчивается _test:
+Из корня создайте отдельную БД для тестов; имя обязательно заканчивается _test.
+Используйте новое имя, если прежняя тестовая схема загружена в неверной кодировке:
 
 ```bash
-createdb -h 127.0.0.1 -p 5432 -U postgres -O warehouse_app warehouse_receiving_test
+createdb -h 127.0.0.1 -p 5432 -U postgres -E UTF8 -T template0 -O warehouse_app warehouse_receiving_test
 psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5432 -U warehouse_app -d warehouse_receiving_test -f db/schema.sql
 ```
 

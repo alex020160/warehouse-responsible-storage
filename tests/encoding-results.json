@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-09",
+  "unfixed_schema_reproduced_sqlstate": "23514",
+  "constraint": "product_storage_conditions_check",
+  "fixed_schema_checks": [
+    {
+      "initial_client_encoding": "WIN1251",
+      "database_encoding": "UTF8",
+      "schema_import": true,
+      "seed_import": true,
+      "p001_conditions_preserved": true,
+      "database_cases_passed": 36,
+      "database_cases_total": 36
+    },
+    {
+      "initial_client_encoding": "WIN866",
+      "database_encoding": "UTF8",
+      "schema_import": true,
+      "seed_import": true,
+      "p001_conditions_preserved": true,
+      "database_cases_passed": 36,
+      "database_cases_total": 36
+    },
+    {
+      "initial_client_encoding": "UTF8",
+      "database_encoding": "UTF8",
+      "schema_import": true,
+      "seed_import": true,
+      "p001_conditions_preserved": true,
+      "database_cases_passed": 36,
+      "database_cases_total": 36
+    }
+  ],
+  "java_code_changed": false
+}

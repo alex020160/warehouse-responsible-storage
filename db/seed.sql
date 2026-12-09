@@ -1,4 +1,6 @@
 -- Same initial state and list order as KT3 data/warehouse.json.
+-- SQL files are UTF-8, independently of the Windows psql defaults.
+SET client_encoding = 'UTF8';
 BEGIN;
 INSERT INTO client (client_id, name, contact_info) VALUES ('C001', 'ООО Север', 'warehouse@example.org');
 INSERT INTO product (product_id, name, sku, storage_conditions, allowed_zone) VALUES ('P001', 'Коробки с канцелярией', 'DRY-001', 'сухое', 'A');
