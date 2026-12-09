@@ -107,8 +107,13 @@ public final class JdbcWarehouseRepository implements WarehouseStorage {
             }
             query.executeBatch();
         }
+        // Explicit order values do not advance an identity sequence automatically.
+        // Keep subsequent direct SQL INSERTs consistent with the Java order.
+        try (PreparedStatement sequence=c.prepareStatement("SELECT setval(pg_get_serial_sequence(?, 'sort_order'),"+
+                "COALESCE((SELECT MAX(sort_order) FROM "+table.name()+"),1),EXISTS(SELECT FROM "+table.name()+"))")) {
+            sequence.setString(1,table.name()); sequence.execute();
+        }
     }
-
     private void rollback(Connection c, Exception cause) {
         try { c.rollback(); } catch (SQLException failure) { cause.addSuppressed(failure); }
     }

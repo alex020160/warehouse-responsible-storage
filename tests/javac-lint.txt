@@ -1,0 +1,10 @@
+
+lib\gson-2.13.2.jar(/com/google/gson/GsonBuilder.class): warning: Cannot find annotation method 'replacement()' in type 'InlineMe': class file for com.google.errorprone.annotations.InlineMe not found
+lib\gson-2.13.2.jar(/com/google/gson/GsonBuilder.class): warning: Cannot find annotation method 'imports()' in type 'InlineMe'
+lib\gson-2.13.2.jar(/com/google/gson/JsonParser.class): warning: Cannot find annotation method 'replacement()' in type 'InlineMe'
+lib\gson-2.13.2.jar(/com/google/gson/JsonParser.class): warning: Cannot find annotation method 'imports()' in type 'InlineMe'
+lib\gson-2.13.2.jar(/com/google/gson/JsonParser.class): warning: Cannot find annotation method 'replacement()' in type 'InlineMe'
+lib\gson-2.13.2.jar(/com/google/gson/JsonParser.class): warning: Cannot find annotation method 'imports()' in type 'InlineMe'
+lib\gson-2.13.2.jar(/com/google/gson/JsonParser.class): warning: Cannot find annotation method 'replacement()' in type 'InlineMe'
+lib\gson-2.13.2.jar(/com/google/gson/JsonParser.class): warning: Cannot find annotation method 'imports()' in type 'InlineMe'
+8 warnings

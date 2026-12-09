@@ -1,0 +1,326 @@
+[
+  {
+    "id": "T01",
+    "category": "integration",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Загрузить восемь коллекций из PostgreSQL",
+    "expected": "Полное совпадение с JSON КТ3",
+    "actual": "8 коллекций совпали, S001: остаток 10",
+    "passed": true
+  },
+  {
+    "id": "T02",
+    "category": "positive",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "C001, 2026-12-09, P001:10; registerExpectedDelivery",
+    "expected": "D008 и I008 сохранены",
+    "actual": "D008, I008, поставок 8",
+    "passed": true
+  },
+  {
+    "id": "T03",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Клиент UNKNOWN; registerExpectedDelivery",
+    "expected": "Отказ, БД без изменений",
+    "actual": "Клиент не найден; поставок 7",
+    "passed": true
+  },
+  {
+    "id": "T04",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Ожидаемая поставка без позиций",
+    "expected": "Отказ, БД без изменений",
+    "actual": "Нужен список позиций; поставок 7",
+    "passed": true
+  },
+  {
+    "id": "T05",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Ожидаемое количество 0",
+    "expected": "Отказ",
+    "actual": "Нулевое количество отклонено",
+    "passed": true
+  },
+  {
+    "id": "T06",
+    "category": "positive",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D001: ожидание 10, факт 10",
+    "expected": "Разность 0; запись факта",
+    "actual": "[]",
+    "passed": true
+  },
+  {
+    "id": "T07",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D001: ожидание 10, факт 8",
+    "expected": "Разность -2; запись факта",
+    "actual": "[\n  {\n    \"product_id\": \"P001\",\n    \"discrepancy_type\": \"недостача\",\n    \"quantity_difference\": -2\n  }\n]",
+    "passed": true
+  },
+  {
+    "id": "T08",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D001: ожидание 10, факт 12",
+    "expected": "Разность 2; запись факта",
+    "actual": "[\n  {\n    \"product_id\": \"P001\",\n    \"discrepancy_type\": \"излишек\",\n    \"quantity_difference\": 2\n  }\n]",
+    "passed": true
+  },
+  {
+    "id": "T09",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D004: P001:10 и незаявленный P002:3",
+    "expected": "Позиция I008 с ожиданием 0; неожиданный товар +3",
+    "actual": "[\n  {\n    \"product_id\": \"P002\",\n    \"discrepancy_type\": \"неожиданный товар\",\n    \"quantity_difference\": 3\n  }\n]",
+    "passed": true
+  },
+  {
+    "id": "T10",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D001: пустой факт; два пустых списка алгоритма",
+    "expected": "Недостача -10; для двух пустых списков []",
+    "actual": "D001: недостача -10; compare([],[]): []",
+    "passed": true
+  },
+  {
+    "id": "T11",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Повторно recordActualReceipt D001",
+    "expected": "Отказ, прежний факт 10",
+    "actual": "Повторный ввод факта запрещён; actual_quantity=10",
+    "passed": true
+  },
+  {
+    "id": "T12",
+    "category": "positive",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D001: факт 8; registerDiscrepancies",
+    "expected": "R002, недостача -2, требует согласования",
+    "actual": "R002: -2; статус требует согласования",
+    "passed": true
+  },
+  {
+    "id": "T13",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D001: факт 8; вручную передать [] расхождений",
+    "expected": "Отказ, БД без изменений",
+    "actual": "Неполные расхождения отклонены",
+    "passed": true
+  },
+  {
+    "id": "T14",
+    "category": "positive",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D001: факт 10; качество, description=Повреждена упаковка",
+    "expected": "Разность качества 0; описание сохранено",
+    "actual": "R002: качество, 0, Повреждена упаковка",
+    "passed": true
+  },
+  {
+    "id": "T15",
+    "category": "positive",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D007: повторная регистрация расхождений после появления R002",
+    "expected": "Порядок списков сохранён, повторов нет",
+    "actual": "2 расхождения, порядок совпал",
+    "passed": true
+  },
+  {
+    "id": "T16",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "P001, quantity=10; остаток S001=10",
+    "expected": "Best fit S001, остаток 0; БД не изменена",
+    "actual": "S001; остаток после размещения 0",
+    "passed": true
+  },
+  {
+    "id": "T17",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "P004:5, свободных морозильных ячеек нет",
+    "expected": "Optional.empty; без изменений",
+    "actual": "Подходящей ячейки нет",
+    "passed": true
+  },
+  {
+    "id": "T18",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Две одинаковые ячейки, первая Z-FIRST, вторая A-SECOND",
+    "expected": "Выбрана первая по sort_order, не по ID",
+    "actual": "Z-FIRST",
+    "passed": true
+  },
+  {
+    "id": "T19",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Несовместимые режим, зона, заблокированная ячейка и недостаточная вместимость",
+    "expected": "Все четыре кандидата отклонены",
+    "actual": "4 кандидата отклонены",
+    "passed": true
+  },
+  {
+    "id": "T20",
+    "category": "integration",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "D001: факт 10, приёмка, партия B002, размещение PL002",
+    "expected": "D001 размещена; S001 свободно 0; PL002=10 после нового подключения",
+    "actual": "D001=размещена; S001=0; PL002=10, подтверждено SQL и новым подключением",
+    "passed": true
+  },
+  {
+    "id": "T21",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Повторно разместить B002",
+    "expected": "Отказ; PL002 остаётся единственной новой записью",
+    "actual": "Партия уже размещена; размещений 2",
+    "passed": true
+  },
+  {
+    "id": "T22",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Кандидат с противоречивым available_capacity S001=999",
+    "expected": "Отказ до SQL, БД прежняя",
+    "actual": "Производная вместимость не согласована; БД прежняя",
+    "passed": true
+  },
+  {
+    "id": "T23",
+    "category": "integration",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Добавить C002 и товар P005 с повторным SKU DRY-001",
+    "expected": "SQLState 23505; откат в том числе C002",
+    "actual": "23505; C002 и P005 отсутствуют, все таблицы прежние",
+    "passed": true
+  },
+  {
+    "id": "T24",
+    "category": "integration",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Два снимка; первый сохраняет D008, второй ожидает старое состояние",
+    "expected": "Вторая запись отклонена, чужие изменения сохранены",
+    "actual": "Устаревший снимок отклонён; D008 содержит P001",
+    "passed": true
+  },
+  {
+    "id": "T25",
+    "category": "integration",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Два потока одновременно сохраняют разные D008 из одного снимка",
+    "expected": "Ровно один COMMIT; второй отклонён; поставок 8",
+    "actual": "1 COMMIT, 1 отказ; поставок 8",
+    "passed": true
+  },
+  {
+    "id": "T26",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL INSERT delivery с неизвестным клиентом",
+    "expected": "SQLState 23503; БД прежняя",
+    "actual": "SQLState 23503; полное состояние БД не изменилось",
+    "passed": true
+  },
+  {
+    "id": "T27",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL UPDATE expected_quantity=-1",
+    "expected": "SQLState 23514; БД прежняя",
+    "actual": "SQLState 23514; полное состояние БД не изменилось",
+    "passed": true
+  },
+  {
+    "id": "T28",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL UPDATE expected_quantity=1.5",
+    "expected": "SQLState 23514; дробь не округляется",
+    "actual": "SQLState 23514; полное состояние БД не изменилось",
+    "passed": true
+  },
+  {
+    "id": "T29",
+    "category": "integration",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL: сначала допустимый C002, затем capacity S001=1 при занятых 2",
+    "expected": "Ошибка при COMMIT; обе записи отменены",
+    "actual": "java.lang.AssertionError: Expected 23514, actual 23505",
+    "passed": false
+  },
+  {
+    "id": "T30",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL DELETE клиента C001 с поставками",
+    "expected": "SQLState 23503; каскадного удаления нет",
+    "actual": "java.lang.AssertionError: Expected 23503, actual 23001",
+    "passed": false
+  },
+  {
+    "id": "T31",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL изменить actual_quantity I007 так, чтобы недостача стала излишком",
+    "expected": "SQLState 23514; тип расхождения сохранён",
+    "actual": "SQLState 23514; полное состояние БД не изменилось",
+    "passed": true
+  },
+  {
+    "id": "T32",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL изменить зону S001 при существующем размещении",
+    "expected": "SQLState 23514; зона прежняя",
+    "actual": "SQLState 23514; полное состояние БД не изменилось",
+    "passed": true
+  },
+  {
+    "id": "T33",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL: новая поставка без позиции до COMMIT",
+    "expected": "SQLState 23514; поставок 7",
+    "actual": "java.lang.AssertionError: Expected 23514, actual 23505",
+    "passed": false
+  },
+  {
+    "id": "T34",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "Качественное отклонение с пустым описанием",
+    "expected": "Отказ, БД прежняя",
+    "actual": "Пустое описание отклонено",
+    "passed": true
+  },
+  {
+    "id": "T35",
+    "category": "negative",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL quantity='NaN'",
+    "expected": "SQLState 23514; NaN отклонён",
+    "actual": "SQLState 23514; полное состояние БД не изменилось",
+    "passed": true
+  },
+  {
+    "id": "T36",
+    "category": "boundary",
+    "initial": "db/seed.sql; перед каждым сценарием восстановлен исходный JSON КТ3",
+    "action": "SQL дата с годом 10000",
+    "expected": "SQLState 23514; дата отклонена",
+    "actual": "SQLState 23514; полное состояние БД не изменилось",
+    "passed": true
+  }
+]

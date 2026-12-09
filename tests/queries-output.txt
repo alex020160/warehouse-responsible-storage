@@ -1,0 +1,111 @@
+ delivery_id |        status        | expected_date | actual_date
+-------------+----------------------+---------------+-------------
+ D001        | ожидается            | 2026-10-28    |
+ D002        | ожидается            | 2026-10-28    |
+ D003        | ожидается            | 2026-10-28    |
+ D004        | ожидается            | 2026-10-28    |
+ D005        | ожидается            | 2026-10-28    |
+ D006        | размещена            | 2026-10-27    | 2026-10-27
+ D007        | требует согласования | 2026-10-27    | 2026-10-27
+(7 rows)
+
+ delivery_id | product_id | expected_quantity | actual_quantity
+-------------+------------+-------------------+-----------------
+ D001        | P001       |                10 |
+ D002        | P001       |                10 |
+ D003        | P001       |                10 |
+ D004        | P001       |                10 |
+ D005        | P004       |                 5 |
+ D006        | P001       |                 2 |               2
+ D007        | P002       |                 4 |               3
+(7 rows)
+
+ discrepancy_id | delivery_item_id | discrepancy_type | quantity_difference
+----------------+------------------+------------------+---------------------
+ R001           | I007             | недостача        |                  -1
+(1 row)
+
+ cell_id | capacity | available_capacity |    status
+---------+----------+--------------------+---------------
+ S001    |       12 |                 10 | доступна
+ S002    |       20 |                 20 | доступна
+ S003    |      100 |                100 | заблокирована
+ S004    |       15 |                 15 | доступна
+(4 rows)
+
+ batch_id | product_id | accepted | placed
+----------+------------+----------+--------
+ B001     | P001       |        2 |      2
+(1 row)
+
+ placement_id | batch_id | cell_id | quantity | placement_date
+--------------+----------+---------+----------+----------------
+ PL001        | B001     | S001    |        2 | 2026-10-27
+(1 row)
+
+ negative_free_capacity
+------------------------
+                      0
+(1 row)
+
+     table_name     |     column_name     | data_type | is_nullable
+--------------------+---------------------+-----------+-------------
+ batch              | batch_id            | text      | NO
+ batch              | delivery_item_id    | text      | NO
+ batch              | batch_number        | text      | NO
+ batch              | expiration_date     | date      | YES
+ batch              | quantity            | numeric   | NO
+ batch              | sort_order          | bigint    | NO
+ client             | client_id           | text      | NO
+ client             | name                | text      | NO
+ client             | contact_info        | text      | NO
+ client             | sort_order          | bigint    | NO
+ delivery           | delivery_id         | text      | NO
+ delivery           | client_id           | text      | NO
+ delivery           | expected_date       | date      | NO
+ delivery           | actual_date         | date      | YES
+ delivery           | status              | text      | NO
+ delivery           | sort_order          | bigint    | NO
+ delivery_item      | delivery_item_id    | text      | NO
+ delivery_item      | delivery_id         | text      | NO
+ delivery_item      | product_id          | text      | NO
+ delivery_item      | expected_quantity   | numeric   | NO
+ delivery_item      | actual_quantity     | numeric   | YES
+ delivery_item      | sort_order          | bigint    | NO
+ discrepancy        | discrepancy_id      | text      | NO
+ discrepancy        | delivery_item_id    | text      | NO
+ discrepancy        | discrepancy_type    | text      | NO
+ discrepancy        | description         | text      | NO
+ discrepancy        | sort_order          | bigint    | NO
+ discrepancy_state  | discrepancy_id      | text      | YES
+ discrepancy_state  | delivery_item_id    | text      | YES
+ discrepancy_state  | discrepancy_type    | text      | YES
+ discrepancy_state  | description         | text      | YES
+ discrepancy_state  | sort_order          | bigint    | YES
+ discrepancy_state  | quantity_difference | numeric   | YES
+ placement          | placement_id        | text      | NO
+ placement          | batch_id            | text      | NO
+ placement          | cell_id             | text      | NO
+ placement          | quantity            | numeric   | NO
+ placement          | placement_date      | date      | NO
+ placement          | sort_order          | bigint    | NO
+ product            | product_id          | text      | NO
+ product            | name                | text      | NO
+ product            | sku                 | text      | NO
+ product            | storage_conditions  | text      | NO
+ product            | allowed_zone        | text      | YES
+ product            | sort_order          | bigint    | NO
+ storage_cell       | cell_id             | text      | NO
+ storage_cell       | zone                | text      | NO
+ storage_cell       | capacity            | numeric   | NO
+ storage_cell       | storage_conditions  | text      | NO
+ storage_cell       | status              | text      | NO
+ storage_cell       | sort_order          | bigint    | NO
+ storage_cell_state | cell_id             | text      | YES
+ storage_cell_state | zone                | text      | YES
+ storage_cell_state | capacity            | numeric   | YES
+ storage_cell_state | storage_conditions  | text      | YES
+ storage_cell_state | status              | text      | YES
+ storage_cell_state | sort_order          | bigint    | YES
+ storage_cell_state | available_capacity  | numeric   | YES
+(58 rows)
