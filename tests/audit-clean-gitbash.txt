@@ -1,0 +1,15 @@
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100 283.1k 100 283.1k   0      0 672.7k      0                              0
+100 283.1k 100 283.1k   0      0 671.8k      0                              0
+100 283.1k 100 283.1k   0      0 670.9k      0                              0
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+100  1.16M 100  1.16M   0      0  2.75M      0                              0
+100  1.16M 100  1.16M   0      0  2.75M      0                              0
+100  1.16M 100  1.16M   0      0  2.75M      0                              0
+PASS: 41 Python/Java reference cases, JSON round trip, 6 raw JSON rejection cases, 15 rejected date calls preserve state, 2 valid date boundaries, rejected save preserves file

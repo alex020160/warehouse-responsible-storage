@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14",
+  "scope": "Redirected UTF-8 input/output, not keyboard interaction or terminal font rendering",
+  "cases": [
+    {
+      "shell": "Git Bash",
+      "input_encoding": "UTF-8",
+      "mode": "cancel",
+      "exit_code": 0,
+      "stderr": "",
+      "state": "ожидается:NULL",
+      "passed": true
+    },
+    {
+      "shell": "Git Bash",
+      "input_encoding": "UTF-8",
+      "mode": "confirm",
+      "exit_code": 0,
+      "stderr": "",
+      "state": "поступила:2026-12-09",
+      "passed": true
+    },
+    {
+      "shell": "PowerShell",
+      "input_encoding": "UTF-8",
+      "mode": "cancel",
+      "exit_code": 0,
+      "stderr": "",
+      "state": "ожидается:NULL",
+      "passed": true
+    },
+    {
+      "shell": "PowerShell",
+      "input_encoding": "UTF-8",
+      "mode": "confirm",
+      "exit_code": 0,
+      "stderr": "",
+      "state": "поступила:2026-12-09",
+      "passed": true
+    }
+  ]
+}

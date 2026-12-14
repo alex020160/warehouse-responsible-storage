@@ -159,8 +159,67 @@ public final class DatabaseVerificationMain {
             receive("D001",List.of(actual("P001",10)));String b=snapshot();rejects(()->{service(repository.load()).registerDiscrepancies("D001",List.of(Map.of("product_id","P001","discrepancy_type","качество","quantity_difference",BigInteger.ZERO,"description","")));return "";});equal(b,snapshot());return "Пустое описание отклонено";});
         test("T35","negative","SQL quantity='NaN'","SQLState 23514; NaN отклонён",()->sqlReject("UPDATE batch SET quantity='NaN' WHERE batch_id='B001'","23514"));
         test("T36","boundary","SQL дата с годом 10000","SQLState 23514; дата отклонена",()->sqlReject("UPDATE delivery SET expected_date=DATE '10000-01-01' WHERE delivery_id='D001'","23514"));
+        test("T37","concurrency","Два снимка REPEATABLE READ до записи в S001","Обе записи отклонены 0A000, остаток 10",()->{
+            setupBatches();String before=snapshot();
+            try (Connection a=config.open();Connection b=config.open()) {
+                for (Connection c:List.of(a,b)) { c.setTransactionIsolation(Connection.TRANSACTION_REPEATABLE_READ);c.setAutoCommit(false);equal("10",value(c,"SELECT available_capacity FROM storage_cell_state WHERE cell_id='S001'")); }
+                for (Connection c:List.of(a,b)) {
+                    boolean rejected=false;
+                    try { execute(c,placementSql(c==a?"PA":"PB",c==a?"B002":"B003",6));c.commit(); }
+                    catch (SQLException e) { equal("0A000",e.getSQLState());c.rollback();rejected=true; }
+                    equal(true,rejected);
+                }
+            }
+            equal(before,snapshot());return "2 отказа 0A000, S001=10, полное состояние прежнее";});
+        test("T38","concurrency","Два READ COMMITTED, оба сначала видят 10, затем размещают по 6","Первый COMMIT, второй 23514, остаток 4",()->{
+            setupBatches();
+            try (Connection a=config.open();Connection b=config.open()) {
+                for (Connection c:List.of(a,b)) { c.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);c.setAutoCommit(false);equal("10",value(c,"SELECT available_capacity FROM storage_cell_state WHERE cell_id='S001'")); }
+                execute(a,placementSql("PA","B002",6));a.commit();String afterFirst=snapshot();boolean rejected=false;
+                try { execute(b,placementSql("PB","B003",6));b.commit(); }
+                catch (SQLException e) { equal("23514",e.getSQLState());b.rollback();rejected=true; }
+                equal(true,rejected);equal(afterFirst,snapshot());
+            }
+            equal(BigInteger.valueOf(4),repository.load().findStorageCell("S001").getAvailableCapacity());
+            return "1 COMMIT, 1 отказ 23514, S001=4, вторая запись полностью отменена";});
+        test("T39","negative","SQL INSERT в заблокированную S003","23514, БД прежняя",()->{
+            setupBatches();return sqlReject(placementSql("P_BLOCK","B002",10).replace("'S001'","'S003'"),"23514");});
+        test("T40","negative","SQL переместить PL001 в заблокированную S003","23514, БД прежняя",()->
+            sqlReject("UPDATE placement SET cell_id='S003' WHERE placement_id='PL001'","23514"));
+        test("T41","negative","Блокировать занятую S001, затем изменить PL001.quantity","23514, прежнее размещение сохранено",()->{
+            blockOccupiedCell();return sqlReject("UPDATE placement SET quantity=1 WHERE placement_id='PL001'","23514");});
+        test("T42","integration","Заблокировать занятую S001, сохранить новую поставку через JDBC","Историческое PL001 сохранено, новая поставка добавлена",()->{
+            blockOccupiedCell();Warehouse before=repository.load(),after=codec.copy(before);
+            service(after).registerExpectedDelivery("C001",date,List.of(expected("P001",1)));repository.save(before,after);
+            equal(codec.encode(after),snapshot());equal("заблокирована",repository.load().findStorageCell("S001").getStatus());
+            equal(BigInteger.valueOf(2),repository.load().findPlacement("PL001").getQuantity());return "S001 заблокирована, PL001=2, D008 сохранена без изменения истории";});
+        test("T43","positive","Блокировать S001, исправить только дату прежнего PL001","Изменение даты допустимо, количество и ячейка прежние",()->{
+            blockOccupiedCell();try (Connection c=config.open()) { execute(c,"UPDATE placement SET placement_date='2026-10-28' WHERE placement_id='PL001'"); }
+            Warehouse data=repository.load();equal(LocalDate.of(2026,10,28),data.findPlacement("PL001").getPlacementDate());
+            equal(BigInteger.valueOf(2),data.findPlacement("PL001").getQuantity());equal("S001",data.findPlacement("PL001").getCellId());return "Дата исправлена, S001 и количество 2 сохранены";});
+        test("T44","negative","UPSERT изменяет количество PL001 в заблокированной S001","23514, БД прежняя",()->{
+            blockOccupiedCell();return sqlReject("INSERT INTO placement(placement_id,batch_id,cell_id,quantity,placement_date) VALUES ('PL001','B001','S001',1,'2026-10-27') ON CONFLICT(placement_id) DO UPDATE SET quantity=EXCLUDED.quantity","23514");});
         // Leave the dedicated test database in the documented seed state.
         reset();
+    }
+    private void execute(Connection c,String sql) throws SQLException {
+        try (Statement q=c.createStatement()) { q.execute(sql); }
+    }
+    private String value(Connection c,String sql) throws SQLException {
+        try (Statement q=c.createStatement();ResultSet r=q.executeQuery(sql)) { if (!r.next()) throw new AssertionError("Missing SQL result");return r.getString(1); }
+    }
+    private String placementSql(String id,String batch,int quantity) {
+        // Only fixed internal test identifiers, never user input.
+        return "INSERT INTO placement(placement_id,batch_id,cell_id,quantity,placement_date) VALUES ('"+id+"','"+batch+"','S001',"+quantity+",'2026-12-09')";
+    }
+    private void setupBatches() throws Exception {
+        receive("D001",List.of(actual("P001",10)));accept("D001");
+        receive("D002",List.of(actual("P001",10)));accept("D002");
+    }
+    private void blockOccupiedCell() throws Exception {
+        try (Connection c=config.open()) { execute(c,"UPDATE storage_cell SET status='заблокирована' WHERE cell_id='S001'"); }
+        Warehouse data=repository.load();equal("заблокирована",data.findStorageCell("S001").getStatus());
+        equal(BigInteger.valueOf(2),data.findPlacement("PL001").getQuantity());
     }
     private String sqlReject(String sql,String state) throws Exception {
         String before=snapshot();boolean rejected=false;

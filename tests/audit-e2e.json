@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-14",
+  "from_clean_archive": true,
+  "console_processes": [
+    {
+      "name": "invalid-menu",
+      "exit_code": 0,
+      "stderr_empty": true
+    },
+    {
+      "name": "bad-number",
+      "exit_code": 0,
+      "stderr_empty": true
+    },
+    {
+      "name": "eof",
+      "exit_code": 0,
+      "stderr_empty": true
+    },
+    {
+      "name": "receive",
+      "exit_code": 0,
+      "stderr_empty": true
+    },
+    {
+      "name": "accept",
+      "exit_code": 0,
+      "stderr_empty": true
+    },
+    {
+      "name": "select",
+      "exit_code": 0,
+      "stderr_empty": true
+    },
+    {
+      "name": "place",
+      "exit_code": 0,
+      "stderr_empty": true
+    },
+    {
+      "name": "restart",
+      "exit_code": 0,
+      "stderr_empty": true
+    }
+  ],
+  "sql_confirmed": {
+    "D001.status": "размещена",
+    "S001.available_capacity": 0,
+    "PL002.quantity": 10
+  }
+}

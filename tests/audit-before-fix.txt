@@ -1,0 +1,7 @@
+RR A initial free=10
+RR B initial free=10
+RR A COMMIT succeeded
+RR B COMMIT succeeded
+RR final free=-2
+BLOCKED placement COMMIT succeeded
+BLOCKED count=1

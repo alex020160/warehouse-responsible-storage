@@ -57,6 +57,7 @@ public final class JdbcWarehouseRepository implements WarehouseStorage {
     @Override public void save(Warehouse expected, Warehouse candidate) throws IOException {
         codec.getValidator().validate(expected); codec.getValidator().validate(candidate);
         try (Connection c=config.open()) {
+            c.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED);
             c.setAutoCommit(false);
             try {
                 try (PreparedStatement lock=c.prepareStatement("SELECT pg_advisory_xact_lock(20261209,4)")) { lock.execute(); }
